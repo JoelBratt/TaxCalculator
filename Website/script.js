@@ -331,16 +331,34 @@ function handleExportCsv() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  updateTaxOutputs();
+  const initialCalc = updateTaxOutputs();
 
-  document.getElementById("calculate-btn")?.addEventListener("click", updateTaxOutputs);
+  renderCsvInBox(buildReportRows(initialCalc, true));
+
+  document.getElementById("calculate-btn")?.addEventListener("click", () => {
+    const calc = updateTaxOutputs();
+    if (importedRows.length === 0) {
+      renderCsvInBox(buildReportRows(calc, true));
+    }
+  });
+
   document.getElementById("export-csv-btn")?.addEventListener("click", handleExportCsv);
   document.getElementById("csv-file-input")?.addEventListener("change", handleImportCsv);
 
   ["first-name", "last-name", "filing-status", "taxable-income", "gross-income", "local-rate"].forEach(
     (id) => {
-      document.getElementById(id)?.addEventListener("input", updateTaxOutputs);
-      document.getElementById(id)?.addEventListener("change", updateTaxOutputs);
+      document.getElementById(id)?.addEventListener("input", () => {
+        const calc = updateTaxOutputs();
+        if (importedRows.length === 0) {
+          renderCsvInBox(buildReportRows(calc, true));
+        }
+      });
+      document.getElementById(id)?.addEventListener("change", () => {
+        const calc = updateTaxOutputs();
+        if (importedRows.length === 0) {
+          renderCsvInBox(buildReportRows(calc, true));
+        }
+      });
     }
   );
 });

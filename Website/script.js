@@ -94,3 +94,17 @@ function calculateFederalTax(taxable, status) {
 
   return Math.round(tax * 100) / 100;
 }
+
+function calculateOhioTax(statetaxable) {
+  if (statetaxable <= 26050) {
+    return 0.0;
+  } else if (statetaxable <= 100000) {
+    return 342.0 + (statetaxable - 26050) * 0.0275;
+  } else {
+    return 2394.32 + (statetaxable - 100000) * 0.03125;
+  }
+}
+
+function calculateLocalTax(localtaxable, localrateInput) {
+  return localtaxable * (localrateInput / 100.0);
+}

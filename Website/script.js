@@ -108,3 +108,41 @@ function calculateOhioTax(statetaxable) {
 function calculateLocalTax(localtaxable, localrateInput) {
   return localtaxable * (localrateInput / 100.0);
 }
+
+function getCurrentCalculation() {
+  const firstName = document.getElementById("first-name").value.trim();
+  const lastName = document.getElementById("last-name").value.trim();
+  const status = document.getElementById("filing-status").value || "1";
+  const statusName = STATUS_LABELS[status] || "Single";
+
+  const taxable = Math.trunc(parseNumber(document.getElementById("taxable-income").value, 0));
+  const localtaxable = Math.trunc(parseNumber(document.getElementById("gross-income").value, 0));
+  const localrateInput = parseNumber(document.getElementById("local-rate").value, 0);
+
+  const statetaxable = taxable;
+  const fedtaxable = taxable;
+
+  const fedTax = calculateFederalTax(fedtaxable, status);
+  const stateTax = calculateOhioTax(statetaxable);
+  const localTax = calculateLocalTax(localtaxable, localrateInput);
+  const totalTax = fedTax + stateTax + localTax;
+  const effectiveRate = fedtaxable > 0 ? (totalTax / fedtaxable) * 100 : 0.0;
+
+  return {
+    firstName,
+    lastName,
+    fullName: `${firstName} ${lastName}`.trim() || "Taxpayer",
+    status,
+    statusName,
+    taxable,
+    statetaxable,
+    fedtaxable,
+    localtaxable,
+    localrateInput,
+    fedTax,
+    stateTax,
+    localTax,
+    totalTax,
+    effectiveRate,
+  };
+}

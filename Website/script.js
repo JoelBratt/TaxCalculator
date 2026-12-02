@@ -146,3 +146,11 @@ function getCurrentCalculation() {
     effectiveRate,
   };
 }
+
+function updateTaxOutputs() {
+  const calc = getCurrentCalculation();
+  document.getElementById("state-tax").value = formatCurrency(calc.stateTax);
+  document.getElementById("federal-tax").value = formatCurrency(calc.fedTax);
+  document.getElementById("local-tax").value = formatCurrency(calc.localTax);
+  return calc;
+}

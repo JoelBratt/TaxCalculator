@@ -1,29 +1,30 @@
+/* Resets browser spacing and provides border/padding */ 
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
-
+/*contains the blue background and fonts*/
 body {
   background-color: #3b76f6;
   color: #111111;
   font-family: Arial, Helvetica, sans-serif;
   padding: 20px 24px 40px;
 }
-
+/*centered page title at the top*/
 .page-title {
   text-align: center;
   font-size: 2rem;
   font-weight: 500;
   margin-bottom: 20px;
 }
-
+/*makes the content fit horizontaly*/
 .app-container {
   width: fit-content;
   max-width: 100%;
   margin: 0 auto;
 }
-
+/*gives the site a 2 column layout*/
 .main-grid {
   display: grid;
   grid-template-columns: 350px min(460px, 45vw);
@@ -32,7 +33,7 @@ body {
   justify-content: center;
 }
 
-
+/*the stack containing the form and result rows*/
 .left-panel {
   display: flex;
   flex-direction: column;
@@ -46,7 +47,7 @@ body {
   gap: 12px;
 }
 
-
+/*label and size centering*/
 .field-row label,
 .output-row label {
   font-size: 1.15rem;
@@ -65,14 +66,14 @@ body {
   padding: 0 8px;
   width: 100%;
 }
-
+/*contains the csv boc and action buttons for it*/
 .right-panel {
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-
+/*makes sure the box is box shapped with scroll */
 .csv-box {
   width: 100%;
   aspect-ratio: 1 / 1;
@@ -110,7 +111,7 @@ body {
   background-color: #f2f4f8;
 }
 
-
+/*stacks the columns better or more narrow screens.*/
 @media (max-width: 900px) {
   .main-grid {
     grid-template-columns: 1fr;

@@ -1,3 +1,4 @@
+//gives the status numbers to be used in the script
 const STATUS_LABELS = {
   "1": "Single",
   "2": "Married filing jointly",
@@ -6,7 +7,7 @@ const STATUS_LABELS = {
 };
 
 let importedRows = [];
-
+//strips the number to be used in calculation
 function parseNumber(value, fallback = 0) {
   if (typeof value === "number") {
     return Number.isFinite(value) ? value : fallback;
@@ -15,14 +16,14 @@ function parseNumber(value, fallback = 0) {
   const parsed = Number(cleaned);
   return Number.isFinite(parsed) ? parsed : fallback;
 }
-
+//formats number by 2 decimal places
 function formatCurrency(num) {
   return num.toLocaleString("en-US", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
 }
-
+//Calculates the federal tax based on tax brackets
 function calculateFederalTax(taxable, status) {
   let tax = 0.0;
 
@@ -94,7 +95,7 @@ function calculateFederalTax(taxable, status) {
 
   return Math.round(tax * 100) / 100;
 }
-
+//calculates the state income tax
 function calculateOhioTax(statetaxable) {
   if (statetaxable <= 26050) {
     return 0.0;
@@ -104,11 +105,11 @@ function calculateOhioTax(statetaxable) {
     return 2394.32 + (statetaxable - 100000) * 0.03125;
   }
 }
-
+//calulates the local tax
 function calculateLocalTax(localtaxable, localrateInput) {
   return localtaxable * (localrateInput / 100.0);
 }
-
+//takes the information from the inputs to use in calculation
 function getCurrentCalculation() {
   const firstName = document.getElementById("first-name").value.trim();
   const lastName = document.getElementById("last-name").value.trim();
@@ -146,7 +147,7 @@ function getCurrentCalculation() {
     effectiveRate,
   };
 }
-
+// updates the read only outputs
 function updateTaxOutputs() {
   const calc = getCurrentCalculation();
   document.getElementById("state-tax").value = formatCurrency(calc.stateTax);
@@ -154,7 +155,7 @@ function updateTaxOutputs() {
   document.getElementById("local-tax").value = formatCurrency(calc.localTax);
   return calc;
 }
-
+//builds the rows for a calculation run
 function buildReportRows(calc, includeHeader = true) {
   const rows = [];
 
@@ -191,7 +192,7 @@ function buildReportRows(calc, includeHeader = true) {
   return rows;
 }
 
-
+//reads the csv and turns it into rows
 function parseCsvText(text) {
   const rows = [];
   let currentRow = [];
@@ -239,7 +240,7 @@ function parseCsvText(text) {
 
   return rows;
 }
-
+//quotes a single csv cell if it contains and form of break
 function toCsvCell(value) {
   const str = String(value ?? "");
   if (/[",\n\r]/.test(str)) {
@@ -248,12 +249,12 @@ function toCsvCell(value) {
   return str;
 }
 
-
+//converts the rows into a csv string
 function rowsToCsvString(rows) {
   return rows.map((row) => row.map(toCsvCell).join(",")).join("\r\n");
 }
 
-
+//renders the csv and gives it borders so it appears as a table
 function renderCsvInBox(rows) {
   const display = document.getElementById("csv-display");
   display.innerHTML = "";
@@ -282,7 +283,7 @@ function renderCsvInBox(rows) {
   display.appendChild(table);
 }
 
-
+//downloads the csv
 function downloadCsv(csvText, filename = "tax_summary.csv") {
   const blob = new Blob([csvText], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
@@ -295,7 +296,7 @@ function downloadCsv(csvText, filename = "tax_summary.csv") {
   URL.revokeObjectURL(url);
 }
 
-
+//reads the csv file and displays them into the box
 function handleImportCsv(event) {
   const file = event.target.files?.[0];
   if (!file) return;
@@ -309,7 +310,7 @@ function handleImportCsv(event) {
   reader.readAsText(file);
 }
 
-
+//does the exporting of the csv
 function handleExportCsv() {
   const calc = updateTaxOutputs();
   let combinedRows;
@@ -332,7 +333,7 @@ function handleExportCsv() {
 
 document.addEventListener("DOMContentLoaded", () => {
   const initialCalc = updateTaxOutputs();
-
+//builds a table in the box 
   renderCsvInBox(buildReportRows(initialCalc, true));
 
   document.getElementById("calculate-btn")?.addEventListener("click", () => {
@@ -344,7 +345,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("export-csv-btn")?.addEventListener("click", handleExportCsv);
   document.getElementById("csv-file-input")?.addEventListener("change", handleImportCsv);
-
+//updates the field
   ["first-name", "last-name", "filing-status", "taxable-income", "gross-income", "local-rate"].forEach(
     (id) => {
       document.getElementById(id)?.addEventListener("input", () => {
